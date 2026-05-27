@@ -1,0 +1,12 @@
+<view class="detail-page" wx:if="{{news}}">
+  <image wx:if="{{news.picture}}" src="{{news.picture}}" class="cover" mode="aspectFill"></image>
+  <view class="p-20">
+    <text class="title">{{news.title}}</text>
+    <view class="meta flex-between mt-10">
+      <text class="news-type">{{news.typename}}</text>
+      <text class="text-gray text-small">浏览 {{news.clicknum}} | 点赞 {{news.thumbsupnum}}</text>
+    </view>
+    <view class="divider mt-20 mb-20"></view>
+    <text class="content">{{news.content}}</text>
+  </view>
+</view>

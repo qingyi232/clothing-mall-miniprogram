@@ -1,0 +1,15 @@
+<view class="news-page">
+  <view class="section-title">公告资讯</view>
+  <view class="news-card" wx:for="{{newsList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <image wx:if="{{item.picture}}" src="{{item.picture}}" class="news-cover" mode="aspectFill"></image>
+    <view class="news-body">
+      <text class="news-title">{{item.title}}</text>
+      <text class="news-intro text-gray text-small">{{item.introduction}}</text>
+      <view class="flex-between mt-10">
+        <text class="news-type">{{item.typename}}</text>
+        <text class="text-gray text-small">浏览 {{item.clicknum}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{newsList.length === 0}}" class="empty-tip"><text class="icon">空</text><text>暂无资讯</text></view>
+</view>

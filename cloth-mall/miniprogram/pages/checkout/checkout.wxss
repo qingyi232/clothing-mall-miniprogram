@@ -1,0 +1,13 @@
+.checkout-page { padding: 16rpx 24rpx; padding-bottom: 180rpx; }
+.addr-info { }
+.addr-name { font-size: 30rpx; font-weight: 700; color: #2D3436; display: block; }
+.addr-detail { font-size: 26rpx; color: #636E72; margin-top: 10rpx; display: block; }
+.addr-empty { color: #A0A4A8; font-size: 28rpx; text-align: center; padding: 24rpx; }
+.checkout-item { display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #F0F2F5; }
+.checkout-item:last-child { border-bottom: none; }
+.ck-img { width: 150rpx; height: 150rpx; border-radius: 16rpx; margin-right: 24rpx; flex-shrink: 0; background: #F0F2F5; }
+.ck-info { flex: 1; }
+.checkout-footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 24rpx 32rpx; box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06); z-index: 100; }
+.footer-total { font-size: 28rpx; color: #636E72; }
+.btn-submit { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%); color: #fff; border: none; border-radius: 44rpx; padding: 18rpx 64rpx; font-size: 28rpx; font-weight: 600; box-shadow: 0 6rpx 20rpx rgba(255,107,107,0.3); }
+.btn-submit::after { border: none; }

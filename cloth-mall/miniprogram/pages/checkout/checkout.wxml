@@ -1,0 +1,35 @@
+<view class="checkout-page">
+  <view class="card" bindtap="goAddress">
+    <view wx:if="{{address}}" class="addr-info">
+      <text class="addr-name">{{address.name}} {{address.phone}}</text>
+      <text class="addr-detail">{{address.address}}</text>
+    </view>
+    <view wx:else class="addr-empty">
+      <text>请选择收货地址 ></text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="checkout-item" wx:for="{{items}}" wx:key="goodid">
+      <image src="{{item.picture || '/images/default-goods.png'}}" class="ck-img" mode="aspectFill"></image>
+      <view class="ck-info">
+        <text class="text-ellipsis">{{item.goodname}}</text>
+        <view class="flex-between mt-10">
+          <text class="price">¥{{item.price}}</text>
+          <text class="text-gray">x{{item.buynumber}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="flex-between"><text>商品合计</text><text>¥{{totalPrice}}</text></view>
+    <view class="flex-between mt-10"><text>运费</text><text class="text-red">免运费</text></view>
+    <view class="flex-between mt-10 text-bold"><text>应付金额</text><text class="price text-large">¥{{totalPrice}}</text></view>
+  </view>
+
+  <view class="checkout-footer">
+    <text class="footer-total">合计：<text class="price text-large">¥{{totalPrice}}</text></text>
+    <button class="btn-submit" bindtap="submitOrder">提交订单</button>
+  </view>
+</view>

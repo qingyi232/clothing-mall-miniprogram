@@ -1,0 +1,15 @@
+.addr-page { padding: 20rpx; padding-bottom: 140rpx; }
+.addr-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.04); }
+.addr-card.default { border-left: 6rpx solid #FF6B6B; }
+.addr-name-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 8rpx; }
+.addr-name { font-size: 30rpx; font-weight: 600; }
+.addr-phone { font-size: 26rpx; color: #666; }
+.addr-default-tag { font-size: 20rpx; background: #FF6B6B; color: #fff; padding: 2rpx 12rpx; border-radius: 6rpx; }
+.addr-detail { font-size: 26rpx; color: #666; }
+.addr-actions { display: flex; gap: 24rpx; margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid #f5f5f5; }
+.addr-action { font-size: 24rpx; color: #999; }
+.add-form { margin-top: 20rpx; }
+.form-group { margin-bottom: 16rpx; }
+.form-label { font-size: 26rpx; color: #666; margin-bottom: 8rpx; display: block; font-weight: 500; }
+.form-input { border: none; border-bottom: 2rpx solid #eee; padding: 16rpx 4rpx; font-size: 30rpx; width: 100%; box-sizing: border-box; color: #333; min-height: 72rpx; }
+.btn-add { position: fixed; bottom: 30rpx; left: 30rpx; right: 30rpx; background: #FF6B6B; color: #fff; border: none; border-radius: 44rpx; font-size: 28rpx; }

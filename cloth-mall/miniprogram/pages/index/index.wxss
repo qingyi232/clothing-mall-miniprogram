@@ -1,0 +1,39 @@
+.index-page { padding-bottom: 30rpx; }
+
+.search-bar { padding: 20rpx 28rpx 24rpx; background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%); }
+.search-input { display: flex; align-items: center; background: rgba(255,255,255,0.95); border-radius: 40rpx; padding: 18rpx 28rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08); }
+.search-icon { font-size: 26rpx; margin-right: 14rpx; color: #C8CCD0; }
+.search-placeholder { color: #B0B4B8; font-size: 26rpx; }
+
+.banner { height: 340rpx; margin: 20rpx 24rpx; border-radius: 20rpx; overflow: hidden; }
+.banner-img { width: 100%; height: 340rpx; border-radius: 20rpx; }
+.banner-empty { height: 340rpx; margin: 20rpx 24rpx; border-radius: 20rpx; background: linear-gradient(135deg, #FFE0E0 0%, #FFD4B8 100%); display: flex; align-items: center; justify-content: center; }
+.banner-empty-text { color: #FF6B6B; font-size: 32rpx; font-weight: 600; }
+
+.section { margin: 24rpx 24rpx 0; }
+.section-header { margin-bottom: 20rpx; }
+.section-title { font-size: 34rpx; font-weight: 700; color: #2D3436; margin-bottom: 20rpx; letter-spacing: 1rpx; }
+.more-link { color: #FF6B6B; font-size: 24rpx; font-weight: 500; }
+
+.grid-nav { display: flex; flex-wrap: wrap; background: #fff; border-radius: 24rpx; padding: 24rpx 0 12rpx; box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.04); }
+.grid-item { width: 25%; display: flex; flex-direction: column; align-items: center; padding: 12rpx 0 16rpx; }
+.grid-icon-box { width: 88rpx; height: 88rpx; border-radius: 24rpx; display: flex; align-items: center; justify-content: center; margin-bottom: 12rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1); }
+.grid-icon-img { width: 48rpx; height: 48rpx; }
+.grid-text { font-size: 22rpx; color: #636E72; font-weight: 500; }
+
+.news-item { display: flex; align-items: center; background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.03); }
+.news-info { flex: 1; margin-right: 20rpx; overflow: hidden; }
+.news-title { font-size: 28rpx; font-weight: 600; color: #2D3436; display: block; line-height: 1.5; }
+.news-desc { font-size: 24rpx; color: #A0A4A8; margin-top: 8rpx; display: block; line-height: 1.4; }
+.news-img { width: 180rpx; height: 120rpx; border-radius: 12rpx; flex-shrink: 0; }
+
+.goods-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.goods-card { width: calc(50% - 8rpx); background: #fff; border-radius: 20rpx; overflow: hidden; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); }
+.goods-img { width: 100%; height: 360rpx; background: #F0F2F5; }
+.goods-info { padding: 18rpx 20rpx 24rpx; }
+.goods-name { font-size: 26rpx; font-weight: 600; color: #2D3436; display: block; line-height: 1.4; height: 72rpx; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+.goods-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10rpx; }
+.goods-tag { font-size: 20rpx; background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(255,142,83,0.1)); color: #FF6B6B; padding: 4rpx 14rpx; border-radius: 8rpx; font-weight: 500; }
+.goods-sales { font-size: 20rpx; color: #B0B4B8; }
+.goods-price-row { margin-top: 12rpx; display: flex; align-items: baseline; }
+.goods-price-row .price { font-size: 36rpx; letter-spacing: -1rpx; }

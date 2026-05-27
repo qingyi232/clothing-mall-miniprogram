@@ -1,0 +1,30 @@
+<view class="category-page">
+  <view class="category-sidebar">
+    <view class="sidebar-item {{currentType === '' ? 'active' : ''}}" bindtap="onTypeChange" data-type="">全部</view>
+    <view class="sidebar-item {{currentType === item.typename ? 'active' : ''}}" wx:for="{{typeList}}" wx:key="id" bindtap="onTypeChange" data-type="{{item.typename}}">{{item.typename}}</view>
+  </view>
+  <scroll-view class="category-content" scroll-y bindscrolltolower="loadMore">
+    <view class="content-header flex-between">
+      <text class="content-title">{{currentType || '全部商品'}}</text>
+      <text class="text-gray text-small">共{{total}}件</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-row" wx:for="{{goodsList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image src="{{item.picture || '/images/default-goods.png'}}" class="row-img" mode="aspectFill"></image>
+        <view class="row-info">
+          <text class="row-name">{{item.shangpinmingcheng}}</text>
+          <text class="row-brand text-gray text-small">{{item.pinpai}} | {{item.chicun}}</text>
+          <view class="row-bottom">
+            <text class="price">¥{{item.jiage}}</text>
+            <text class="price-old" wx:if="{{item.yuanjia > item.jiage}}">¥{{item.yuanjia}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="loading" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:if="{{!loading && goodsList.length === 0}}">
+      <image class="empty-icon" src="/images/icon-empty.svg" mode="aspectFit"></image>
+      <text>暂无商品</text>
+    </view>
+  </scroll-view>
+</view>

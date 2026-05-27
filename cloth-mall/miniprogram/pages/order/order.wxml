@@ -1,0 +1,30 @@
+<view class="order-page">
+  <view class="tab-bar">
+    <view class="tab-item {{currentStatus === '' ? 'active' : ''}}" bindtap="onTabChange" data-status="">全部</view>
+    <view class="tab-item {{currentStatus === '待付款' ? 'active' : ''}}" bindtap="onTabChange" data-status="待付款">待付款</view>
+    <view class="tab-item {{currentStatus === '已支付' ? 'active' : ''}}" bindtap="onTabChange" data-status="已支付">待发货</view>
+    <view class="tab-item {{currentStatus === '已发货' ? 'active' : ''}}" bindtap="onTabChange" data-status="已发货">待收货</view>
+    <view class="tab-item {{currentStatus === '已完成' ? 'active' : ''}}" bindtap="onTabChange" data-status="已完成">已完成</view>
+  </view>
+
+  <view wx:if="{{orderList.length === 0}}" class="empty-tip"><text class="icon">空</text><text>暂无订单</text></view>
+
+  <view class="order-card" wx:for="{{orderList}}" wx:key="id">
+    <view class="order-header flex-between">
+      <text class="text-small text-gray">订单号：{{item.orderid}}</text>
+      <text class="order-status">{{item.status}}</text>
+    </view>
+    <view class="order-body">
+      <image src="{{item.picture || '/images/default-goods.png'}}" class="order-img" mode="aspectFill" bindtap="goDetail" data-id="{{item.goodid}}"></image>
+      <view class="order-info">
+        <text class="order-name text-ellipsis">{{item.goodname}}</text>
+        <text class="text-gray text-small">x{{item.buynumber}}</text>
+        <text class="price">¥{{item.total}}</text>
+      </view>
+    </view>
+    <view class="order-footer" wx:if="{{item.status === '待付款' || item.status === '已完成' || item.status === '已取消'}}">
+      <button class="btn-small btn-ghost" bindtap="deleteOrder" data-id="{{item.id}}" wx:if="{{item.status === '已完成' || item.status === '已取消'}}">删除</button>
+      <button class="btn-small btn-primary" bindtap="payOrder" data-orderid="{{item.orderid}}" wx:if="{{item.status === '待付款'}}">去支付</button>
+    </view>
+  </view>
+</view>

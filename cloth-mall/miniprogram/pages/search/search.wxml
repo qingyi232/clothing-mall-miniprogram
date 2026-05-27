@@ -1,0 +1,20 @@
+<view class="search-page">
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索服装商品" value="{{keyword}}" bindinput="onInput" bindconfirm="doSearch" focus />
+    <button class="search-btn" bindtap="doSearch">搜索</button>
+  </view>
+  <view class="goods-list" wx:if="{{resultList.length > 0}}">
+    <view class="goods-row" wx:for="{{resultList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image src="{{item.picture || '/images/default-goods.png'}}" class="row-img" mode="aspectFill"></image>
+      <view class="row-info">
+        <text class="row-name">{{item.shangpinmingcheng}}</text>
+        <text class="text-gray text-small">{{item.pinpai}} | {{item.shangpinleixing}}</text>
+        <text class="price">¥{{item.jiage}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{searched && resultList.length === 0}}" class="empty-tip">
+    <image class="empty-icon" src="/images/icon-search.svg" mode="aspectFit" style="width:80rpx;height:80rpx;opacity:0.4"></image>
+    <text>未找到相关商品</text>
+  </view>
+</view>

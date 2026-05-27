@@ -1,0 +1,29 @@
+<view class="addr-page">
+  <view class="addr-list">
+    <view class="addr-card {{item.isdefault ? 'default' : ''}}" wx:for="{{addressList}}" wx:key="id">
+      <view class="addr-main" bindtap="selectAddr" data-item="{{item}}">
+        <view class="addr-name-row">
+          <text class="addr-name">{{item.name}}</text>
+          <text class="addr-phone">{{item.phone}}</text>
+          <text class="addr-default-tag" wx:if="{{item.isdefault}}">默认</text>
+        </view>
+        <text class="addr-detail">{{item.address}}</text>
+      </view>
+      <view class="addr-actions">
+        <text class="addr-action" bindtap="setDefault" data-id="{{item.id}}">设为默认</text>
+        <text class="addr-action text-red" bindtap="deleteAddr" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{addressList.length === 0}}" class="empty-tip"><text class="icon">空</text><text>暂无收货地址</text></view>
+
+  <view class="add-form card" wx:if="{{showForm}}">
+    <view class="form-group"><text class="form-label">收货人</text><input class="form-input" placeholder="请输入收货人" value="{{form.name}}" bindinput="onFormInput" data-field="name" /></view>
+    <view class="form-group"><text class="form-label">联系电话</text><input class="form-input" placeholder="请输入电话" value="{{form.phone}}" bindinput="onFormInput" data-field="phone" type="number" /></view>
+    <view class="form-group"><text class="form-label">详细地址</text><input class="form-input" placeholder="请输入详细地址" value="{{form.address}}" bindinput="onFormInput" data-field="address" /></view>
+    <button class="btn-primary" style="width:100%" bindtap="saveAddr">保存地址</button>
+  </view>
+
+  <button class="btn-add" bindtap="toggleForm">{{showForm ? '取消' : '+ 新增地址'}}</button>
+</view>

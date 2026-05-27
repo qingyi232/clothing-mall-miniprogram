@@ -1,0 +1,68 @@
+<view class="index-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索服装商品</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper wx:if="{{banners.length > 0}}" class="banner" indicator-dots indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#fff" autoplay circular interval="3000">
+    <swiper-item wx:for="{{banners}}" wx:key="index">
+      <image src="{{item}}" mode="aspectFill" class="banner-img"></image>
+    </swiper-item>
+  </swiper>
+  <view wx:else class="banner-empty">
+    <text class="banner-empty-text">🛍 精选好物 尽在服装商城</text>
+  </view>
+
+  <!-- 服务与工具 -->
+  <view class="section">
+    <view class="section-title">服务与工具</view>
+    <view class="grid-nav">
+      <view class="grid-item" wx:for="{{navList}}" wx:key="index" bindtap="onNavTap" data-item="{{item}}">
+        <view class="grid-icon-box" style="background:{{item.color}}">
+          <image src="{{item.icon}}" class="grid-icon-img" mode="aspectFit"></image>
+        </view>
+        <text class="grid-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告资讯 -->
+  <view class="section" wx:if="{{newsList.length > 0}}">
+    <view class="flex-between section-header">
+      <view class="section-title">公告资讯</view>
+      <text class="more-link" bindtap="goNews">更多 ></text>
+    </view>
+    <view class="news-item" wx:for="{{newsList}}" wx:key="id" bindtap="goNewsDetail" data-id="{{item.id}}">
+      <view class="news-info">
+        <text class="news-title text-ellipsis">{{item.title}}</text>
+        <text class="news-desc text-ellipsis">{{item.introduction}}</text>
+      </view>
+      <image wx:if="{{item.picture}}" src="{{item.picture}}" class="news-img" mode="aspectFill"></image>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-title">热门推荐</view>
+    <view class="goods-grid">
+      <view class="goods-card" wx:for="{{recommendList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image src="{{item.picture || '/images/default-goods.png'}}" class="goods-img" mode="aspectFill"></image>
+        <view class="goods-info">
+          <text class="goods-name text-ellipsis">{{item.shangpinmingcheng}}</text>
+          <view class="goods-meta">
+            <text class="goods-tag">{{item.shangpinleixing}}</text>
+            <text class="goods-sales text-gray text-small">已售{{item.xiaoliang}}</text>
+          </view>
+          <view class="goods-price-row">
+            <text class="price">¥{{item.jiage}}</text>
+            <text class="price-old" wx:if="{{item.yuanjia > item.jiage}}">¥{{item.yuanjia}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

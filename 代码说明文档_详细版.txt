@@ -1,0 +1,291 @@
+===============================================================
+     服装商城微信小程序 —— 代码说明文档（详细版）
+===============================================================
+
+一、项目概述
+===============================================================
+
+项目名称：服装商城微信小程序
+技术架构：前后端分离
+前端框架：微信小程序原生框架
+后端框架：Node.js + Express
+管理后台：Vue.js 3 + Element Plus + Vite
+数据库：MySQL 5.7/8.0
+认证方式：JWT (JSON Web Token)
+密码加密：bcryptjs
+
+二、项目目录结构
+===============================================================
+
+cloth-mall/
+├── miniprogram/          # 微信小程序前端
+│   ├── app.js            # 小程序入口文件（全局数据、token管理）
+│   ├── app.json          # 小程序配置（页面路由、tabBar、窗口样式）
+│   ├── app.wxss          # 全局样式（通用类、颜色、布局）
+│   ├── images/           # 图标资源（SVG导航图标、tab栏PNG图标）
+│   ├── utils/
+│   │   └── request.js    # 网络请求封装（GET/POST/PUT/DELETE + JWT认证）
+│   └── pages/
+│       ├── index/        # 首页（轮播图、导航、资讯、热门推荐）
+│       ├── category/     # 分类页（左侧分类栏 + 右侧商品列表）
+│       ├── cart/         # 购物车（增减数量、删除、结算）
+│       ├── mine/         # 个人中心（用户信息、订单、充值、收藏、资料编辑）
+│       ├── login/        # 登录页
+│       ├── register/     # 注册页
+│       ├── detail/       # 商品详情页（规格、评论、收藏、加购、购买）
+│       ├── checkout/     # 结算页（选地址、提交订单）
+│       ├── order/        # 订单管理（按状态分类、支付、删除）
+│       ├── search/       # 搜索页
+│       ├── news/         # 资讯列表
+│       ├── newsDetail/   # 资讯详情
+│       └── address/      # 收货地址管理
+│
+├── server/               # Node.js 后端服务
+│   ├── index.js          # 服务入口（Express配置、路由注册、文件上传）
+│   ├── config.js         # 配置文件（端口、数据库连接、JWT密钥）
+│   ├── db.js             # 数据库操作封装（query/insert/update/delete/page）
+│   ├── db.sql            # 数据库初始化SQL（建表 + 初始数据）
+│   ├── uploads/          # 上传文件存储目录（商品图片等）
+│   ├── middleware/
+│   │   └── auth.js       # JWT认证中间件（authMiddleware/adminMiddleware）
+│   └── routes/
+│       ├── auth.js       # 认证路由（注册/登录/获取会话）
+│       ├── users.js      # 用户管理路由（列表/详情/添加/更新/修改密码/删除）
+│       ├── goods.js      # 商品路由（列表/详情/推荐/添加/更新/删除/点赞）
+│       ├── cart.js       # 购物车路由（列表/添加/更新/删除/清空）
+│       ├── orders.js     # 订单路由（列表/创建/支付/状态更新/删除）
+│       ├── address.js    # 地址路由（列表/添加/更新/删除）
+│       ├── news.js       # 资讯路由（列表/详情/分类/添加/更新/删除）
+│       ├── storeup.js    # 收藏路由（列表/添加/删除/检查）
+│       ├── discuss.js    # 评论路由（列表/全部/添加/删除）
+│       ├── classify.js   # 分类路由（列表/添加/更新/删除）
+│       ├── charge.js     # 充值路由（列表/充值）
+│       └── chat.js       # 在线客服路由（列表/发送/用户列表）
+│
+└── admin/                # Vue.js 管理后台
+    ├── index.html        # 入口HTML
+    ├── vite.config.js    # Vite配置（端口、API代理）
+    ├── package.json      # 依赖配置
+    └── src/
+        ├── main.js       # Vue入口（Element Plus注册）
+        ├── App.vue       # 根组件
+        ├── api/
+        │   └── http.js   # Axios封装（请求/响应拦截器、JWT认证）
+        ├── router/
+        │   └── index.js  # 路由配置（登录守卫、页面路由）
+        └── views/
+            ├── Login.vue     # 管理员登录页
+            ├── Layout.vue    # 后台布局（侧边栏 + 顶栏）
+            ├── Dashboard.vue # 首页概览（统计数据 + 最新订单）
+            ├── Users.vue     # 用户管理（搜索/添加/编辑/删除）
+            ├── Goods.vue     # 商品管理（添加/编辑/上下架/删除）
+            ├── Orders.vue    # 订单管理（搜索/状态更新）
+            ├── News.vue      # 资讯管理（发布/编辑/删除）
+            ├── Classify.vue  # 分类管理（添加/编辑/删除）
+            └── Discuss.vue   # 评价管理（查看/删除）
+
+三、数据库设计
+===============================================================
+
+数据库名：cloth_mall_db
+字符集：utf8mb4
+存储引擎：InnoDB
+
+【表 1】users —— 用户信息表
+    id          INT         主键自增
+    username    VARCHAR(50) 用户名（唯一）
+    password    VARCHAR(255)密码（bcrypt加密存储）
+    role        VARCHAR(20) 角色（普通用户/管理员）
+    nickname    VARCHAR(50) 昵称
+    phone       VARCHAR(20) 手机号
+    email       VARCHAR(100)邮箱
+    avatar      VARCHAR(255)头像URL
+    money       DECIMAL     余额
+    jf          DECIMAL     积分
+    sex         VARCHAR(10) 性别
+
+【表 2】address —— 收货地址表
+    id          INT         主键
+    userid      INT         关联用户ID
+    name        VARCHAR(50) 收货人
+    phone       VARCHAR(20) 联系电话
+    address     VARCHAR(255)详细地址
+    isdefault   TINYINT     是否默认地址
+
+【表 3】cart —— 购物车表
+    id          INT         主键
+    userid      INT         用户ID
+    goodid      INT         商品ID
+    goodname    VARCHAR(100)商品名称
+    picture     VARCHAR(255)商品图片
+    price       DECIMAL     单价
+    buynumber   INT         购买数量
+
+【表 4】orders —— 订单表
+    id          INT         主键
+    orderid     VARCHAR(50) 订单编号
+    userid      INT         用户ID
+    goodid      INT         商品ID
+    goodname    VARCHAR(100)商品名称
+    picture     VARCHAR(255)商品图片
+    price       DECIMAL     单价
+    buynumber   INT         购买数量
+    total       DECIMAL     总价
+    address     VARCHAR(255)收货地址
+    phone       VARCHAR(20) 联系电话
+    consignee   VARCHAR(50) 收货人
+    status      VARCHAR(20) 状态（待付款/已支付/已发货/已完成/已取消）
+    type        INT         支付类型（1余额/2积分）
+
+【表 5】fuzhuangshangpin —— 服装商品表
+    id              INT         主键
+    shangpinmingcheng VARCHAR   商品名称
+    shangpinleixing VARCHAR     商品分类
+    pinpai          VARCHAR     品牌
+    chicun          VARCHAR     尺寸
+    yanse           VARCHAR     颜色
+    jiage           DECIMAL     价格
+    yuanjia         DECIMAL     原价
+    kucun           INT         库存
+    xiaoliang       INT         销量
+    picture         VARCHAR     商品图片
+    content         TEXT        商品详情
+    onshelves       VARCHAR     上架状态
+
+【表 6】discussfuzhuangshangpin —— 商品评论表
+【表 7】news —— 公告资讯表
+【表 8】storeup —— 收藏表
+【表 9】classify —— 商品分类表
+【表 10】newstype —— 资讯分类表
+【表 11】chargerecord —— 充值记录表
+【表 12】chat —— 在线客服表
+
+四、API 接口说明
+===============================================================
+
+基础URL: http://localhost:3001/api
+认证方式: Header 中携带 Authorization: Bearer <token>
+
+【认证接口】/auth
+    POST /register    注册（username, password, phone, nickname）
+    POST /login       登录（username, password, role）→ 返回 token
+    GET  /session     获取当前用户信息（需认证）
+
+【用户管理】/users（管理员权限）
+    GET    /list        用户列表（分页、搜索）
+    GET    /info/:id    用户详情
+    POST   /add         添加用户
+    PUT    /update      更新用户信息
+    PUT    /password    修改密码
+    DELETE /delete/:id  删除用户
+
+【商品管理】/goods
+    GET    /list        商品列表（分页、分类筛选、关键词搜索）
+    GET    /detail/:id  商品详情（自动增加点击量）
+    GET    /recommend   热门推荐（按销量排序前6）
+    POST   /add         添加商品（管理员）
+    PUT    /update      更新商品（管理员）
+    DELETE /delete/:id  删除商品（管理员）
+    PUT    /thumbsup/:id 点赞
+
+【购物车】/cart（需认证）
+    GET    /list        购物车列表
+    POST   /add         添加到购物车（已存在则增加数量）
+    PUT    /update      更新数量
+    DELETE /delete/:id  删除单项
+    DELETE /clear       清空购物车
+
+【订单管理】/orders（需认证）
+    GET    /list        订单列表（管理员可按用户搜索，普通用户只看自己的）
+    POST   /create      创建订单（items, addressId, type）
+    PUT    /pay         支付订单（扣余额/积分，更新库存销量）
+    PUT    /status      修改状态（管理员）
+    DELETE /delete/:id  删除订单
+
+【地址管理】/address（需认证）
+    GET    /list        地址列表（按默认排序）
+    POST   /add         添加地址（设默认时清除其他默认）
+    PUT    /update      更新地址
+    DELETE /delete/:id  删除地址
+
+【收藏管理】/storeup（需认证）
+    GET    /list        收藏列表
+    POST   /add         添加收藏
+    DELETE /delete/:id  取消收藏
+    GET    /check       检查是否已收藏
+
+【评论管理】/discuss
+    GET    /list        商品评论列表（按refid）
+    GET    /all         所有评论（管理员）
+    POST   /add         发表评论（需认证，需购买过商品）
+    DELETE /delete/:id  删除评论（管理员）
+
+【资讯管理】/news
+    GET    /list        资讯列表（分页）
+    GET    /detail/:id  资讯详情（自动增加点击量）
+    GET    /types       资讯分类列表
+    POST   /add         发布资讯（管理员）
+    PUT    /update      更新资讯（管理员）
+    DELETE /delete/:id  删除资讯（管理员）
+
+【分类管理】/classify
+    GET    /list        分类列表
+    POST   /add         添加分类（管理员）
+    PUT    /update      更新分类（管理员）
+    DELETE /delete/:id  删除分类（管理员）
+
+【充值管理】/charge（需认证）
+    GET    /list        充值记录
+    POST   /add         充值（自动更新用户余额）
+
+【在线客服】/chat（需认证）
+    GET    /list        消息列表
+    POST   /send        发送消息
+    GET    /users       客服用户列表（管理员）
+
+五、测试账号
+===============================================================
+
+管理员（后台管理系统）
+    账号：admin
+    密码：admin
+    登录地址：http://localhost:8088
+
+普通用户（微信小程序端）
+    账号：user1    密码：admin
+    账号：user2    密码：admin
+    也可通过注册页面创建新账号
+
+六、核心业务逻辑说明
+===============================================================
+
+【订单支付流程】
+1. 用户选商品 → 加入购物车或直接购买
+2. 结算页选择收货地址 → 提交订单（状态：待付款）
+3. 订单列表点击"去支付" → 系统检查余额/积分是否充足
+4. 余额支付：扣除余额，累加积分
+5. 积分支付：直接扣除积分
+6. 支付成功后更新订单状态为"已支付"，同时更新商品销量和库存
+
+【评论权限控制】
+评论功能仅对已购买过该商品的用户开放（检查是否有已支付/已发货/已完成的订单）
+
+【收藏功能】
+收藏/取消收藏同时更新商品表的收藏数计数器
+
+【充值功能】
+用户在个人中心充值余额，支持预设金额和自定义金额，充值成功自动更新用户余额
+
+七、关键技术实现
+===============================================================
+
+1. JWT 认证：用户登录后服务端签发 token（有效期7天），客户端每次请求
+   在 Header 中携带 Authorization: Bearer token
+2. bcryptjs 加密：用户密码使用 bcrypt 算法加密存储，登录时使用 compare 验证
+3. MySQL 参数化查询：所有 SQL 使用 ? 占位符防止 SQL 注入
+4. 分页查询：db.js 封装了通用 page 函数，支持分页、条件查询、模糊搜索
+5. 文件上传：使用 multer 中间件处理文件上传，存储到 server/uploads 目录
+6. CORS 跨域：后端使用 cors 中间件允许跨域访问
+7. Vite 代理：管理后台使用 Vite 代理将 /api 请求转发到后端 3001 端口
+
+===============================================================

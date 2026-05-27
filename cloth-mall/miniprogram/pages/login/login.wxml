@@ -1,0 +1,23 @@
+<view class="login-page">
+  <view class="login-header">
+    <view class="login-logo"><view class="logo-hanger"></view></view>
+    <text class="login-title">服装商城</text>
+    <text class="login-sub">欢迎回来，请登录您的账号</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <text class="form-label">用户名</text>
+      <input class="form-input" placeholder="请输入用户名" value="{{username}}" bindinput="onUsernameInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input class="form-input" placeholder="请输入密码" password="{{!showPwd}}" value="{{password}}" bindinput="onPasswordInput" />
+      <text class="pwd-toggle" bindtap="togglePwd">{{showPwd ? '隐藏' : '显示'}}</text>
+    </view>
+    <button class="btn-login" bindtap="doLogin" loading="{{loading}}">登 录</button>
+    <view class="register-link" bindtap="goRegister">
+      还没有账号？<text class="link-text">快速注册</text>
+    </view>
+  </view>
+</view>

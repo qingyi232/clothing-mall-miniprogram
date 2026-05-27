@@ -1,0 +1,34 @@
+page { background: #F6F7FB; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif; font-size: 28rpx; color: #2D3436; }
+.container { padding: 20rpx; }
+.flex { display: flex; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+.flex-wrap { flex-wrap: wrap; }
+.text-center { text-align: center; }
+.text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-red { color: #FF6B6B; }
+.text-gray { color: #A0A4A8; }
+.text-small { font-size: 22rpx; }
+.text-large { font-size: 36rpx; }
+.text-bold { font-weight: 700; }
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.p-20 { padding: 20rpx; }
+.bg-white { background: #fff; }
+.radius-10 { border-radius: 10rpx; }
+.radius-20 { border-radius: 20rpx; }
+.shadow { box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06); }
+.btn-primary { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%); color: #fff; border: none; border-radius: 48rpx; padding: 22rpx 48rpx; font-size: 28rpx; font-weight: 600; text-align: center; box-shadow: 0 6rpx 20rpx rgba(255,107,107,0.3); }
+.btn-primary::after { border: none; }
+.btn-outline { background: #fff; color: #FF6B6B; border: 2rpx solid #FF6B6B; border-radius: 48rpx; padding: 20rpx 48rpx; font-size: 28rpx; text-align: center; }
+.btn-outline::after { border: none; }
+.price { color: #FF6B6B; font-weight: 700; font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif; }
+.price-old { color: #C8CCD0; text-decoration: line-through; font-size: 22rpx; margin-left: 8rpx; font-weight: 400; }
+.divider { height: 16rpx; background: #F6F7FB; }
+.card { background: #fff; border-radius: 20rpx; margin: 16rpx 24rpx; padding: 28rpx; box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.04); }
+.empty-tip { text-align: center; padding: 120rpx 0; color: #C8CCD0; font-size: 28rpx; }
+.empty-tip .icon { display: block; font-size: 100rpx; margin-bottom: 20rpx; }
+.loading { text-align: center; padding: 40rpx; color: #A0A4A8; font-size: 24rpx; }
+input { min-height: 68rpx; font-size: 28rpx; }
